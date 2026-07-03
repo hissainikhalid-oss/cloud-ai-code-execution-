@@ -1,0 +1,17 @@
+.editor-container{
+
+    margin-top:30px;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+}
+
+.editor-container h2{
+
+    color:white;
+
+    margin-bottom:15px;
+
+}

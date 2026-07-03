@@ -1,6 +1,10 @@
+import { useNavigate } from "react-router-dom";
 import "../../styles/home/hero.css";
 
 function Hero() {
+
+    const navigate = useNavigate();
+
     return (
         <section className="hero">
 
@@ -14,8 +18,13 @@ function Hero() {
             </p>
 
             <div className="hero-buttons">
-                <button>Start Coding</button>
-                <button>Learn More</button>
+                <button onClick={() => navigate("/workspace")}>
+                    Start Coding
+                </button>
+
+                <button>
+                    Learn More
+                </button>
             </div>
 
         </section>

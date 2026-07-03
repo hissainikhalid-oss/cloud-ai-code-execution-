@@ -1,0 +1,20 @@
+.language-box {
+    background: #1E293B;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.language-box h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.language-box select {
+    width: 100%;
+    padding: 12px;
+    background: #0F172A;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
