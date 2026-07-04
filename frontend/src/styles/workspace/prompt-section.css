@@ -1,0 +1,45 @@
+.prompt-section {
+    background: #1E293B;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+.prompt-section h2 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+.prompt-info {
+    color: #CBD5E1;
+    margin-bottom: 20px;
+}
+
+.prompt-actions {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.language-card,
+.generate-card {
+    flex: 1;
+    background: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.language-card h3,
+.generate-card h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.language-card p,
+.generate-card p {
+    color: #94A3B8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}

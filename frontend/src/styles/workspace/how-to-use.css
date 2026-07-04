@@ -1,0 +1,51 @@
+.how-to-use{
+
+    background:#1E293B;
+
+    color:white;
+
+    border-radius:12px;
+
+    margin-bottom:20px;
+
+    overflow:hidden;
+
+}
+
+.how-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 22px;
+
+    cursor:pointer;
+
+}
+
+.how-header h3{
+
+    margin:0;
+
+}
+
+.how-content{
+
+    padding:20px 25px;
+
+    background:#273549;
+
+}
+
+.how-content ol{
+
+    margin:0;
+
+    padding-left:20px;
+
+    line-height:2;
+
+}

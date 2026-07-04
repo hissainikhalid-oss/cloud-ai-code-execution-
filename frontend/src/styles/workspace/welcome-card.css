@@ -1,0 +1,33 @@
+.welcome-card {
+
+    background: #1E293B;
+
+    color: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+
+    text-align: left;
+
+}
+
+.welcome-card h2{
+
+    margin-bottom:10px;
+
+    font-size:28px;
+
+}
+
+.welcome-card p{
+
+    color:#CBD5E1;
+
+    line-height:1.7;
+
+    font-size:16px;
+
+}

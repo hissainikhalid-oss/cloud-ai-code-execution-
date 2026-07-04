@@ -3,7 +3,6 @@ import "../../styles/workspace/language.css";
 function LanguageSelector({ language, setLanguage }) {
     return (
         <div className="language-box">
-            <h2>Programming Language</h2>
 
             <select
                 value={language}

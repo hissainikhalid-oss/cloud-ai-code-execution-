@@ -1,12 +1,12 @@
 import { useState } from "react";
 
-import OutputConsole from "../components/workspace/OutputConsole";
-import CodeEditor from "../components/workspace/CodeEditor";
 import api from "../services/api";
 
-import PromptBox from "../components/workspace/PromptBox";
-import LanguageSelector from "../components/workspace/LanguageSelector";
-import GenerateButton from "../components/workspace/GenerateButton";
+import WelcomeCard from "../components/workspace/WelcomeCard";
+import HowToUse from "../components/workspace/HowToUse";
+import PromptSection from "../components/workspace/PromptSection";
+import CodeEditor from "../components/workspace/CodeEditor";
+import OutputConsole from "../components/workspace/OutputConsole";
 
 import "../styles/workspace/workspace.css";
 
@@ -87,17 +87,15 @@ async function handleRun() {
 
         <div className="workspace">
 
-            <PromptBox
+            <WelcomeCard />
+
+            <HowToUse />
+
+            <PromptSection
                 prompt={prompt}
                 setPrompt={setPrompt}
-            />
-
-            <LanguageSelector
                 language={language}
                 setLanguage={setLanguage}
-            />
-
-            <GenerateButton
                 onGenerate={handleGenerate}
                 loading={loading}
             />
