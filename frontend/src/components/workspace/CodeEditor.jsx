@@ -6,8 +6,6 @@ function CodeEditor({ code, setCode, language }) {
     return (
         <div className="editor-container">
 
-            <h2>Generated Code</h2>
-
             <Editor
                 height="500px"
                 language={language}

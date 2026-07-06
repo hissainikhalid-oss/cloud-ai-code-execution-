@@ -9,6 +9,7 @@ import CodeEditor from "../components/workspace/CodeEditor";
 import OutputConsole from "../components/workspace/OutputConsole";
 
 import "../styles/workspace/workspace.css";
+import WorkspaceSection from "../components/workspace/WorkspaceSection";
 
 function Workspace() {
 
@@ -16,6 +17,7 @@ function Workspace() {
     const [language, setLanguage] = useState("python");
 
     const [generatedCode, setGeneratedCode] = useState("");
+    const [userInput, setUserInput] = useState("");
 
     const [output, setOutput] = useState("");
     const [error, setError] = useState("");
@@ -67,6 +69,7 @@ async function handleRun() {
             {
                 code: generatedCode,
                 language: language,
+                input: userInput,
             }
         );
 
@@ -100,10 +103,12 @@ async function handleRun() {
                 loading={loading}
             />
 
-            <CodeEditor
+            <WorkspaceSection
                 code={generatedCode}
                 setCode={setGeneratedCode}
                 language={language}
+                userInput={userInput}
+                setUserInput={setUserInput}
             />
 
             <button

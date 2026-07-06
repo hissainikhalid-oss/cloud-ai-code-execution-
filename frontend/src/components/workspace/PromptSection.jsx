@@ -47,8 +47,6 @@ function PromptSection({
 
             <div className="generate-card">
 
-                <h3>Generate Code</h3>
-
                 <p>
                     Click the button below to generate your program automatically.
                 </p>

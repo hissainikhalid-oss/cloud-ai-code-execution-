@@ -1,0 +1,40 @@
+.workspace-section {
+
+    margin-top: 35px;
+
+}
+
+.workspace-section h2 {
+
+    color: white;
+    margin-bottom: 20px;
+
+}
+
+.workspace-panels {
+
+    display: flex;
+
+    gap: 20px;
+
+}
+
+.code-panel {
+
+    flex: 7;
+
+}
+
+.input-panel {
+
+    flex: 3;
+
+}
+
+.code-panel h3,
+.input-panel h3 {
+
+    color: white;
+    margin-bottom: 12px;
+
+}
