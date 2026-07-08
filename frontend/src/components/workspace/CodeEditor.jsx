@@ -7,7 +7,7 @@ function CodeEditor({ code, setCode, language }) {
         <div className="editor-container">
 
             <Editor
-                height="500px"
+                height="100%"
                 language={language}
                 value={code}
                 onChange={(value) => setCode(value)}

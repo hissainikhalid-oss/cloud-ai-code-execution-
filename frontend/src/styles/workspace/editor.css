@@ -1,8 +1,8 @@
 .editor-container{
 
-    margin-top:30px;
+    flex:1;
 
-    border-radius:12px;
+    border-radius:10px;
 
     overflow:hidden;
 

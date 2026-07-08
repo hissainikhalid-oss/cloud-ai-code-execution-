@@ -15,13 +15,15 @@ function WorkspaceSection({
 
         <section className="workspace-section">
 
-            <h2>Generated Code & Input</h2>
-
-            <div className="workspace-panels">
+            <div className="workspace-grid">
 
                 <div className="code-panel">
 
                     <h3>Generated Code</h3>
+
+                    <p>
+                        Review or edit the generated code before execution.
+                    </p>
 
                     <CodeEditor
                         code={code}
@@ -34,6 +36,10 @@ function WorkspaceSection({
                 <div className="input-panel">
 
                     <h3>Program Input</h3>
+
+                    <p>
+                        Enter values that your program requires during execution.
+                    </p>
 
                     <UserInput
                         userInput={userInput}
