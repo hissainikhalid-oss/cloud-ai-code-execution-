@@ -21,6 +21,7 @@
 .input-panel:hover {
     border-color: #475569;
     box-shadow: 0 8px 24px rgb(2 6 23 / 14%);
+    transform: translateY(-2px);
 }
 
 .code-panel:focus-within,
@@ -57,11 +58,17 @@
     .input-panel {
         height: 480px;
     }
+
+    .code-panel:hover,
+    .input-panel:hover {
+        transform: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .code-panel,
     .input-panel {
         transition: none;
+        transform: none;
     }
 }
