@@ -82,7 +82,7 @@ def execute_code(request):
         return Response({"success": False, "error": "There is no code to execute."}, status=status.HTTP_400_BAD_REQUEST)
     if len(code) > 20000:
         return Response({"success": False, "error": "Code must be 20,000 characters or fewer."}, status=status.HTTP_400_BAD_REQUEST)
-    if language not in LANGUAGES:
+    if not isinstance(language, str) or language not in LANGUAGES:
         return Response({"success": False, "error": "Unsupported language."}, status=status.HTTP_400_BAD_REQUEST)
     if not isinstance(program_input, str) or len(program_input) > 10000:
         return Response({"success": False, "error": "Program input must be text and no more than 10,000 characters."}, status=status.HTTP_400_BAD_REQUEST)
