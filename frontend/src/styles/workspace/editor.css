@@ -1,17 +1,25 @@
-.editor-container{
-
-    flex:1;
-
-    border-radius:10px;
-
-    overflow:hidden;
-
+.editor-container {
+    flex: 1;
+    min-height: 0;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0B1220;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.editor-container h2{
+.editor-container:focus-within {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 16%), 0 8px 24px rgb(2 6 23 / 18%);
+}
 
-    color:white;
+.editor-container h2 {
+    color: white;
+    margin-bottom: 15px;
+}
 
-    margin-bottom:15px;
-
+@media (prefers-reduced-motion: reduce) {
+    .editor-container {
+        transition: none;
+    }
 }
