@@ -1,25 +1,12 @@
 .editor-container {
     flex: 1;
     min-height: 0;
-    border: 1px solid #334155;
-    border-radius: 10px;
     overflow: hidden;
-    background: #0B1220;
-    transition: border-color 180ms ease, box-shadow 180ms ease;
+    background: #080f1d;
+    border: 1px solid rgba(135, 158, 196, .2);
+    border-radius: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
-
-.editor-container:focus-within {
-    border-color: #3B82F6;
-    box-shadow: 0 0 0 3px rgb(37 99 235 / 16%), 0 8px 24px rgb(2 6 23 / 18%);
-}
-
-.editor-container h2 {
-    color: white;
-    margin-bottom: 15px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .editor-container {
-        transition: none;
-    }
-}
+.editor-container:focus-within { border-color: rgba(109, 145, 255, .8); box-shadow: 0 0 0 3px rgba(100, 140, 255, .13); }
+.editor-container h2 { margin-bottom: 15px; color: #eef3ff; }
+@media (prefers-reduced-motion: reduce) { .editor-container { transition: none; } }
