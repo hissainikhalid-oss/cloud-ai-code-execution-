@@ -1,9 +1,8 @@
 .workspace {
-
-    max-width: 1200px;
-
-    margin: auto;
-
-    padding: 40px;
-
+    width: min(100% - 48px, 1440px);
+    margin: 0 auto;
+    padding: 42px 0 72px;
+}
+@media (max-width: 640px) {
+    .workspace { width: min(100% - 28px, 1440px); padding: 25px 0 48px; }
 }
