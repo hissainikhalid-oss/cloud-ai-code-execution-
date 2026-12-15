@@ -1,27 +1,20 @@
-.prompt-box {
-    background: #1E293B;
-    border-radius: 12px;
-    padding: 16px 20px;
-}
-
+.prompt-box { padding: 0; background: transparent; border-radius: 12px; }
 .prompt-box textarea {
+    display: block;
     width: 100%;
-    min-height: 70px;
-    max-height: 180px;
-
-    resize: none;
+    min-height: 105px;
+    max-height: 190px;
+    resize: vertical;
     overflow-y: auto;
-
-    background: #0F172A;
-    color: white;
-
-    border: 1px solid #334155;
-    border-radius: 8px;
-
-    padding: 15px;
-
-    font-size: 15px;
-    line-height: 1.6;
-
-    box-sizing: border-box;
+    padding: 17px 18px;
+    color: #eaf0ff;
+    background: #091323;
+    border: 1px solid rgba(135, 158, 196, .23);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
+.prompt-box textarea::placeholder { color: #667994; }
+.prompt-box textarea:hover { border-color: rgba(130, 164, 255, .42); }
+.prompt-box textarea:focus { outline: none; background: #0b172b; border-color: #6d91ff; box-shadow: 0 0 0 4px rgba(100, 140, 255, .12); }
