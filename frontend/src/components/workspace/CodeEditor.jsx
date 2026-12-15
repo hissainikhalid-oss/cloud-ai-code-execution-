@@ -9,9 +9,10 @@ function CodeEditor({ code, setCode, language }) {
                 height="100%"
                 language={language}
                 value={code}
-                onChange={(value) => setCode(value)}
+                onChange={(value) => setCode(value ?? "")}
                 theme="vs-dark"
                 options={{
+                    ariaLabel: "Generated code editor",
                     automaticLayout: true,
                     smoothScrolling: true,
                     cursorBlinking: "smooth",
@@ -22,6 +23,8 @@ function CodeEditor({ code, setCode, language }) {
                     padding: { top: 14, bottom: 14 },
                     minimap: { enabled: false },
                     scrollBeyondLastLine: false,
+                    wordWrap: "on",
+                    tabSize: 4,
                     fontSize: 14,
                     lineHeight: 22,
                     scrollbar: {
