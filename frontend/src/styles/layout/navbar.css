@@ -1,36 +1,47 @@
-.navbar{
-    height:70px;
-    background:#1E293B;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    padding:0 60px;
-
-    border-bottom:1px solid #334155;
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 clamp(22px, 6vw, 88px);
+    background: rgba(8, 13, 26, .78);
+    border-bottom: 1px solid rgba(148, 163, 184, .12);
+    backdrop-filter: blur(18px);
 }
-
-.logo{
-    font-size:24px;
-    font-weight:bold;
-    color:#2563EB;
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #f5f8ff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.6px;
 }
-
-.nav-links{
-    list-style:none;
-
-    display:flex;
-    gap:35px;
-
-    color:#F8FAFC;
+.logo::before {
+    content: "</>";
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: #9bb5ff;
+    background: linear-gradient(145deg, rgba(100, 140, 255, .24), rgba(85, 214, 232, .12));
+    border: 1px solid rgba(130, 164, 255, .28);
+    border-radius: 11px;
+    font-family: "Space Grotesk", monospace;
+    font-size: 14px;
 }
-
-.nav-links li{
-    cursor:pointer;
-    transition:.3s;
-}
-
-.nav-links li:hover{
-    color:#3B82F6;
+.nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); color: #a9b6cb; }
+.nav-links li { position: relative; cursor: pointer; font-size: 14px; font-weight: 500; transition: color .2s ease; }
+.nav-links li:hover { color: #fff; }
+.nav-links li:last-child { padding: 10px 16px; color: #dce6ff; background: rgba(100, 140, 255, .12); border: 1px solid rgba(100, 140, 255, .22); border-radius: 10px; }
+@media (max-width: 560px) {
+    .navbar { height: 66px; padding: 0 18px; }
+    .logo { font-size: 18px; }
+    .nav-links { gap: 13px; }
+    .nav-links li { font-size: 12px; }
+    .nav-links li:nth-child(2) { display: none; }
 }
