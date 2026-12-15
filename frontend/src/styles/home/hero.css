@@ -1,49 +1,76 @@
 .hero {
-    min-height: 90vh;
-
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100vh - 76px);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
+    overflow: hidden;
     text-align: center;
-    padding: 40px;
+    padding: 100px 24px 120px;
 }
-
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: min(760px, 90vw);
+    height: 460px;
+    top: 17%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse, rgba(67, 111, 230, .2), rgba(39, 177, 202, .06) 42%, transparent 72%);
+    filter: blur(18px);
+}
+.hero::after {
+    content: "PYTHON     C++     JAVA     AI";
+    position: absolute;
+    z-index: -1;
+    bottom: 9%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(151, 177, 225, .12);
+    font: 600 clamp(12px, 2vw, 17px)/1 "Space Grotesk", sans-serif;
+    letter-spacing: .42em;
+    white-space: nowrap;
+}
 .hero h1 {
-    max-width: 900px;
-    font-size: 3.5rem;
-    line-height: 1.2;
-    margin-bottom: 20px;
-    color: #F8FAFC;
+    max-width: 980px;
+    margin: 24px 0 22px;
+    color: #f4f7ff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.065em;
+    text-wrap: balance;
 }
-
+.hero h1::first-line { color: #f4f7ff; }
 .hero p {
-    max-width: 800px;
-    color: #CBD5E1;
-    font-size: 1.2rem;
-    line-height: 1.8;
+    max-width: 720px;
+    color: #a5b3ca;
+    font-size: clamp(1rem, 1.7vw, 1.18rem);
+    line-height: 1.85;
+    text-wrap: pretty;
 }
-
-.hero-buttons {
-    margin-top: 40px;
-    display: flex;
-    gap: 20px;
-}
-
+.hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 38px; }
 .hero button {
-    padding: 15px 35px;
-    border: none;
-    border-radius: 8px;
-
-    background: #2563EB;
-    color: white;
-
-    font-size: 16px;
-
-    transition: 0.3s;
+    min-width: 158px;
+    padding: 15px 25px;
+    color: #fff;
+    background: linear-gradient(135deg, #557cf0, #4165d8);
+    border: 1px solid rgba(157, 181, 255, .34);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(55, 94, 213, .24);
+    font-size: 15px;
+    font-weight: 700;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
 }
-
-.hero button:hover {
-    background: #3B82F6;
+.hero button:hover { transform: translateY(-3px); filter: brightness(1.1); box-shadow: 0 15px 36px rgba(55, 94, 213, .34); }
+.hero button + button { color: #d4def1; background: rgba(17, 29, 50, .72); border-color: rgba(148, 163, 184, .22); box-shadow: none; }
+.hero button + button:hover { background: rgba(30, 47, 76, .9); }
+@media (max-width: 600px) {
+    .hero { min-height: calc(100vh - 66px); padding: 72px 22px 90px; }
+    .hero-buttons { width: 100%; }
+    .hero button { flex: 1; min-width: 135px; }
 }
