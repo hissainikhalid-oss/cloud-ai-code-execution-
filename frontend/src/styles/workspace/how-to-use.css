@@ -1,51 +1,17 @@
-.how-to-use{
-
-    background:#1E293B;
-
-    color:white;
-
-    border-radius:12px;
-
-    margin-bottom:20px;
-
-    overflow:hidden;
-
+.how-to-use {
+    overflow: hidden;
+    margin-bottom: 25px;
+    color: #e7edfa;
+    background: rgba(16, 26, 45, .76);
+    border: 1px solid rgba(148, 163, 184, .14);
+    border-radius: 15px;
+    transition: border-color .2s ease, background .2s ease;
 }
-
-.how-header{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:18px 22px;
-
-    cursor:pointer;
-
-}
-
-.how-header h3{
-
-    margin:0;
-
-}
-
-.how-content{
-
-    padding:20px 25px;
-
-    background:#273549;
-
-}
-
-.how-content ol{
-
-    margin:0;
-
-    padding-left:20px;
-
-    line-height:2;
-
-}
+.how-to-use:hover { border-color: rgba(130, 164, 255, .28); background: rgba(19, 32, 54, .9); }
+.how-header { display: flex; justify-content: space-between; align-items: center; padding: 17px 21px; cursor: pointer; }
+.how-header h3 { margin: 0; font: 600 15px "Space Grotesk", sans-serif; }
+.how-header span { color: #8eabf7; font-size: 12px; }
+.how-content { padding: 4px 22px 20px; color: #aab9d0; border-top: 1px solid rgba(148, 163, 184, .1); }
+.how-content ol { margin: 15px 0 0; padding-left: 22px; line-height: 2; }
+.how-content li { padding-left: 5px; }
+.how-content li::marker { color: #83a4ff; font-weight: 700; }
