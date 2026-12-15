@@ -1,51 +1,25 @@
-.generate-button,
-.run-button {
+.generate-button, .run-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    margin-top: 20px;
-    padding: 15px 18px;
-    background: #2563EB;
-    color: #FFFFFF;
-    border: 1px solid #2563EB;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    transition: background-color 180ms ease, border-color 180ms ease,
-        box-shadow 180ms ease, transform 180ms ease, opacity 180ms ease;
+    min-height: 49px;
+    margin-top: 15px;
+    padding: 13px 18px;
+    color: #fff;
+    background: linear-gradient(110deg, #5d82f2, #4268dc);
+    border: 1px solid rgba(155, 180, 255, .38);
+    border-radius: 11px;
+    box-shadow: 0 8px 22px rgba(54, 91, 202, .2);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, opacity .2s ease;
 }
-
-.generate-button:hover:not(:disabled),
-.run-button:hover:not(:disabled) {
-    background: #3B82F6;
-    border-color: #3B82F6;
-    box-shadow: 0 6px 18px rgb(37 99 235 / 22%);
-    transform: translateY(-1px);
-}
-
-.generate-button:active:not(:disabled),
-.run-button:active:not(:disabled) {
-    transform: translateY(0);
-    box-shadow: none;
-}
-
-.generate-button:focus-visible,
-.run-button:focus-visible {
-    outline: 3px solid rgb(96 165 250 / 45%);
-    outline-offset: 3px;
-}
-
-.generate-button:disabled,
-.run-button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    box-shadow: none;
-    transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .generate-button,
-    .run-button {
-        transition: none;
-    }
-}
+.generate-button:hover:not(:disabled), .run-button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(54, 91, 202, .3); }
+.generate-button:active:not(:disabled), .run-button:active:not(:disabled) { transform: translateY(0); box-shadow: 0 5px 14px rgba(54, 91, 202, .18); }
+.generate-button:focus-visible, .run-button:focus-visible { outline: 3px solid rgba(130, 164, 255, .5); outline-offset: 3px; }
+.generate-button:disabled, .run-button:disabled { opacity: .48; cursor: not-allowed; box-shadow: none; }
+.run-button { width: auto; min-width: 190px; margin: 18px 0 0 auto; padding-inline: 28px; }
+@media (max-width: 520px) { .run-button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .generate-button, .run-button { transition: none; } }
