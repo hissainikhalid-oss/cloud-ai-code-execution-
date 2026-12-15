@@ -4,35 +4,18 @@
     height: 100%;
     min-height: 0;
     box-sizing: border-box;
-    background: #0B1220;
-    color: white;
-    border: 1px solid #334155;
-    border-radius: 10px;
-    padding: 15px;
+    padding: 16px;
     resize: none;
-    font-size: 15px;
-    line-height: 1.6;
-    font-family: inherit;
-    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    color: #e8eefc;
+    background: #080f1d;
+    border: 1px solid rgba(135, 158, 196, .2);
+    border-radius: 12px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
-
-.user-input::placeholder {
-    color: #64748B;
-}
-
-.user-input:hover {
-    border-color: #475569;
-}
-
-.user-input:focus {
-    outline: none;
-    border-color: #3B82F6;
-    background: #0F172A;
-    box-shadow: 0 0 0 3px rgb(37 99 235 / 16%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .user-input {
-        transition: none;
-    }
-}
+.user-input::placeholder { color: #657791; }
+.user-input:hover { border-color: rgba(130, 164, 255, .42); }
+.user-input:focus { outline: none; background: #0b1729; border-color: #6d91ff; box-shadow: 0 0 0 4px rgba(100, 140, 255, .12); }
+@media (prefers-reduced-motion: reduce) { .user-input { transition: none; } }
