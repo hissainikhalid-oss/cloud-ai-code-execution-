@@ -1,37 +1,51 @@
-.generate-button{
-
-    width:100%;
-
-    margin-top:20px;
-
-    padding:15px;
-
-    background:#2563EB;
-
-    color:white;
-
-    border:none;
-
-    border-radius:8px;
-
-    cursor:pointer;
-
-    font-size:16px;
-
-    transition:.3s;
-
+.generate-button,
+.run-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px 18px;
+    background: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #2563EB;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: background-color 180ms ease, border-color 180ms ease,
+        box-shadow 180ms ease, transform 180ms ease, opacity 180ms ease;
 }
 
-.generate-button:hover{
-
-    background:#3B82F6;
-
+.generate-button:hover:not(:disabled),
+.run-button:hover:not(:disabled) {
+    background: #3B82F6;
+    border-color: #3B82F6;
+    box-shadow: 0 6px 18px rgb(37 99 235 / 22%);
+    transform: translateY(-1px);
 }
 
-.generate-button:disabled{
+.generate-button:active:not(:disabled),
+.run-button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: none;
+}
 
-    opacity:.6;
+.generate-button:focus-visible,
+.run-button:focus-visible {
+    outline: 3px solid rgb(96 165 250 / 45%);
+    outline-offset: 3px;
+}
 
-    cursor:not-allowed;
+.generate-button:disabled,
+.run-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
 
+@media (prefers-reduced-motion: reduce) {
+    .generate-button,
+    .run-button {
+        transition: none;
+    }
 }
