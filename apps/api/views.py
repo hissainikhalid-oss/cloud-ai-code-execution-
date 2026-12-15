@@ -44,7 +44,7 @@ def generate_code(request):
         return Response({"success": False, "error": "Please enter a program description."}, status=status.HTTP_400_BAD_REQUEST)
     if len(prompt) > 4000:
         return Response({"success": False, "error": "Prompt must be 4,000 characters or fewer."}, status=status.HTTP_400_BAD_REQUEST)
-    if language not in LANGUAGES:
+    if not isinstance(language, str) or language not in LANGUAGES:
         return Response({"success": False, "error": "Unsupported language. Choose Python, C, C++, or Java."}, status=status.HTTP_400_BAD_REQUEST)
 
     try:
