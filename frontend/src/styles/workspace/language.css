@@ -1,20 +1,15 @@
-.language-box {
-    background: #1E293B;
-    padding: 20px;
-    border-radius: 12px;
-    margin-top: 20px;
-}
-
-.language-box h2 {
-    color: white;
-    margin-bottom: 15px;
-}
-
+.language-box { margin-top: 12px; padding: 0; background: transparent; border-radius: 10px; }
+.language-box h2 { margin-bottom: 12px; color: #eef3ff; }
 .language-box select {
     width: 100%;
-    padding: 12px;
-    background: #0F172A;
-    color: white;
-    border: 1px solid #334155;
-    border-radius: 8px;
+    padding: 13px 15px;
+    color: #e8eefc;
+    background: #0a1527;
+    border: 1px solid rgba(135, 158, 196, .24);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
+.language-box select:hover { border-color: rgba(130, 164, 255, .48); }
+.language-box select:focus { outline: none; border-color: #6d91ff; box-shadow: 0 0 0 3px rgba(100, 140, 255, .12); }
+.language-box option { color: #e8eefc; background: #101a2d; }
