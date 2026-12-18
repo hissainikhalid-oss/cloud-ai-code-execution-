@@ -25,6 +25,13 @@ function Workspace() {
     const [assistantError, setAssistantError] = useState("");
     const [improvedCode, setImprovedCode] = useState("");
 
+    function jumpToSection(sectionId) {
+        document.getElementById(sectionId)?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
+    }
+
     async function handleGenerate() {
         if (!prompt.trim()) return;
 
@@ -37,6 +44,7 @@ function Workspace() {
                 setAssistantResults({});
                 setAssistantError("");
                 setImprovedCode("");
+                requestAnimationFrame(() => jumpToSection("editor-section"));
             } else if (response.data.answer) {
                 setError(response.data.answer);
             } else {
@@ -105,9 +113,11 @@ function Workspace() {
             });
             setOutput(response.data.output || "");
             setError(response.data.error || "");
+            requestAnimationFrame(() => jumpToSection("execution-output"));
         } catch (requestError) {
             console.error(requestError);
             setError(requestError.response?.data?.error || "Code execution failed.");
+            requestAnimationFrame(() => jumpToSection("execution-output"));
         }
     }
 
@@ -116,14 +126,24 @@ function Workspace() {
             <WelcomeCard />
             <HowToUse />
 
-            <PromptSection
-                prompt={prompt}
-                setPrompt={setPrompt}
-                language={language}
-                setLanguage={setLanguage}
-                onGenerate={handleGenerate}
-                loading={loading}
-            />
+            <nav className="workspace-quick-nav" aria-label="Workspace sections">
+                <span className="quick-nav-label">QUICK ACCESS</span>
+                <button type="button" onClick={() => jumpToSection("prompt-section")}>Prompt</button>
+                <button type="button" onClick={() => jumpToSection("editor-section")}>Editor</button>
+                <button type="button" onClick={() => jumpToSection("ai-assistant-section")}>AI Assistant</button>
+                <button type="button" onClick={() => jumpToSection("execution-output")}>Output</button>
+            </nav>
+
+            <div id="prompt-section" className="workspace-anchor">
+                <PromptSection
+                    prompt={prompt}
+                    setPrompt={setPrompt}
+                    language={language}
+                    setLanguage={setLanguage}
+                    onGenerate={handleGenerate}
+                    loading={loading}
+                />
+            </div>
 
             <WorkspaceSection
                 code={generatedCode}
