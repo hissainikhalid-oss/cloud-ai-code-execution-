@@ -3,17 +3,7 @@ import UserInput from "./UserInput";
 
 import "../../styles/workspace/workspace-section.css";
 
-function WorkspaceSection({
-    code,
-    setCode,
-    language,
-    userInput,
-    setUserInput,
-    onAssistantAction,
-    assistantLoading,
-    assistantResult,
-    assistantError,
-}) {
+function WorkspaceSection({ code, setCode, language, userInput, setUserInput }) {
     return (
         <section className="workspace-section">
             <div className="workspace-grid">
@@ -25,31 +15,7 @@ function WorkspaceSection({
                         </div>
                         <span className="editor-language">{language.toUpperCase()}</span>
                     </div>
-
-                    <div className="ai-tools-bar">
-                        <span className="ai-tools-label">AI TOOLS</span>
-                        <button type="button" onClick={() => onAssistantAction("explain")} disabled={!code.trim() || assistantLoading}>
-                            Explain
-                        </button>
-                        <button type="button" onClick={() => onAssistantAction("improve")} disabled={!code.trim() || assistantLoading}>
-                            Improve
-                        </button>
-                        <button type="button" onClick={() => onAssistantAction("debug")} disabled={!code.trim() || assistantLoading}>
-                            Debug
-                        </button>
-                        {assistantLoading && <span className="ai-tools-status">Thinking...</span>}
-                    </div>
-
                     <CodeEditor code={code} setCode={setCode} language={language} />
-
-                    {(assistantResult || assistantError) && (
-                        <div className={assistantError ? "assistant-result assistant-result-error" : "assistant-result"}>
-                            <div className="assistant-result-title">
-                                {assistantError ? "Assistant error" : "AI assistant"}
-                            </div>
-                            <pre>{assistantError || assistantResult}</pre>
-                        </div>
-                    )}
                 </div>
 
                 <div className="input-panel">
