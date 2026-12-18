@@ -43,7 +43,7 @@ function AIToolsSection({
     ], []);
 
     return (
-        <section className="ai-assistant-section">
+        <section className="ai-assistant-section" id="ai-assistant-section">
             <div className="ai-assistant-heading">
                 <div className="ai-assistant-heading-mark">✦</div>
                 <div>
@@ -51,7 +51,7 @@ function AIToolsSection({
                     <h2>AI Coding Assistant</h2>
                     <p>Understand, refine, and troubleshoot your code with AI.</p>
                 </div>
-                <span className="ai-assistant-status"><i /> AI READY</span>
+                <span className="ai-assistant-status"><i /> {code.trim() ? "AI READY" : "GENERATE CODE FIRST"}</span>
             </div>
 
             <div className="ai-tool-cards">
