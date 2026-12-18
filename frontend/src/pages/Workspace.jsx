@@ -7,6 +7,7 @@ import HowToUse from "../components/workspace/HowToUse";
 import PromptSection from "../components/workspace/PromptSection";
 import OutputConsole from "../components/workspace/OutputConsole";
 import WorkspaceSection from "../components/workspace/WorkspaceSection";
+import AIToolsSection from "../components/workspace/AIToolsSection";
 
 import "../styles/workspace/workspace.css";
 
@@ -19,8 +20,10 @@ function Workspace() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const [assistantLoading, setAssistantLoading] = useState(false);
-    const [assistantResult, setAssistantResult] = useState("");
+    const [assistantAction, setAssistantAction] = useState("");
+    const [assistantResults, setAssistantResults] = useState({});
     const [assistantError, setAssistantError] = useState("");
+    const [improvedCode, setImprovedCode] = useState("");
 
     async function handleGenerate() {
         if (!prompt.trim()) return;
@@ -31,10 +34,11 @@ function Workspace() {
             const response = await api.post("generate/", { prompt, language });
             if (response.data.generated_code) {
                 setGeneratedCode(response.data.generated_code);
-                setAssistantResult("");
+                setAssistantResults({});
                 setAssistantError("");
+                setImprovedCode("");
             } else if (response.data.answer) {
-                setAssistantResult(response.data.answer);
+                setError(response.data.answer);
             } else {
                 setError(response.data.error || response.data.message || "Code generation failed.");
             }
@@ -51,8 +55,9 @@ function Workspace() {
 
         try {
             setAssistantLoading(true);
-            setAssistantResult("");
+            setAssistantAction(action);
             setAssistantError("");
+            if (action === "improve") setImprovedCode("");
 
             const response = await api.post("assistant/", {
                 action,
@@ -65,11 +70,15 @@ function Workspace() {
                 throw new Error(response.data.error || "The AI assistant could not complete this action.");
             }
 
+            const result = response.data.result || "";
             if (action === "improve") {
-                setGeneratedCode(response.data.result);
-                setAssistantResult("Your code has been improved. Review the updated code before running it.");
+                const cleanedCode = result
+                    .replace(/^\s*```[\w-]*\s*/i, "")
+                    .replace(/\s*```\s*$/, "")
+                    .trim();
+                setImprovedCode(cleanedCode);
             } else {
-                setAssistantResult(response.data.result);
+                setAssistantResults(previous => ({ ...previous, [action]: result }));
             }
         } catch (requestError) {
             console.error(requestError);
@@ -122,10 +131,17 @@ function Workspace() {
                 language={language}
                 userInput={userInput}
                 setUserInput={setUserInput}
+            />
+
+            <AIToolsSection
+                code={generatedCode}
                 onAssistantAction={handleAssistantAction}
                 assistantLoading={assistantLoading}
-                assistantResult={assistantResult}
+                assistantAction={assistantAction}
+                assistantResults={assistantResults}
                 assistantError={assistantError}
+                improvedCode={improvedCode}
+                onApplyImproved={() => setGeneratedCode(improvedCode)}
             />
 
             <button
