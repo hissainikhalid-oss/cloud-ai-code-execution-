@@ -5,7 +5,7 @@ import "../../styles/workspace/workspace-section.css";
 
 function WorkspaceSection({ code, setCode, language, userInput, setUserInput }) {
     return (
-        <section className="workspace-section">
+        <section className="workspace-section" id="editor-section">
             <div className="workspace-grid">
                 <div className="code-panel">
                     <div className="code-panel-heading">
