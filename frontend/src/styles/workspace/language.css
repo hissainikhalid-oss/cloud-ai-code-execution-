@@ -1,12 +1,14 @@
-.language-box { margin-top: 12px; padding: 0; background: transparent; border-radius: 10px; }
-.language-box h2 { margin-bottom: 12px; color: #eef3ff; }
+.language-box { flex: 1; min-width: 120px; margin: 0; padding: 0; background: transparent; border-radius: 8px; }
+.language-box h2 { margin-bottom: 8px; color: #eef3ff; }
 .language-box select {
     width: 100%;
-    padding: 13px 15px;
+    min-width: 125px;
+    padding: 8px 11px;
     color: #e8eefc;
     background: #0a1527;
     border: 1px solid rgba(135, 158, 196, .24);
-    border-radius: 10px;
+    border-radius: 8px;
+    font-size: 12px;
     cursor: pointer;
     transition: border-color .2s ease, box-shadow .2s ease;
 }
