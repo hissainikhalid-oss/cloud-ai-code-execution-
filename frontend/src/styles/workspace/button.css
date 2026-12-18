@@ -2,24 +2,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    min-height: 49px;
-    margin-top: 15px;
-    padding: 13px 18px;
+    width: auto;
+    min-width: 132px;
+    min-height: 34px;
+    margin-top: 0;
+    padding: 8px 14px;
     color: #fff;
     background: linear-gradient(110deg, #5d82f2, #4268dc);
-    border: 1px solid rgba(155, 180, 255, .38);
-    border-radius: 11px;
-    box-shadow: 0 8px 22px rgba(54, 91, 202, .2);
-    font-size: 14px;
-    font-weight: 700;
+    border: 1px solid rgba(155, 180, 255, .34);
+    border-radius: 8px;
+    box-shadow: 0 5px 14px rgba(54, 91, 202, .16);
+    font-size: 11px;
+    font-weight: 650;
     letter-spacing: .01em;
     transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, opacity .2s ease;
 }
-.generate-button:hover:not(:disabled), .run-button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(54, 91, 202, .3); }
-.generate-button:active:not(:disabled), .run-button:active:not(:disabled) { transform: translateY(0); box-shadow: 0 5px 14px rgba(54, 91, 202, .18); }
-.generate-button:focus-visible, .run-button:focus-visible { outline: 3px solid rgba(130, 164, 255, .5); outline-offset: 3px; }
+.generate-button:hover:not(:disabled), .run-button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(54, 91, 202, .25); }
+.generate-button:active:not(:disabled), .run-button:active:not(:disabled) { transform: translateY(0); box-shadow: 0 4px 10px rgba(54, 91, 202, .15); }
+.generate-button:focus-visible, .run-button:focus-visible { outline: 2px solid rgba(130, 164, 255, .5); outline-offset: 2px; }
 .generate-button:disabled, .run-button:disabled { opacity: .48; cursor: not-allowed; box-shadow: none; }
-.run-button { width: auto; min-width: 190px; margin: 18px 0 0 auto; padding-inline: 28px; }
+.run-button { min-width: 132px; margin: 14px 0 0 auto; padding-inline: 18px; }
 @media (max-width: 520px) { .run-button { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .generate-button, .run-button { transition: none; } }
