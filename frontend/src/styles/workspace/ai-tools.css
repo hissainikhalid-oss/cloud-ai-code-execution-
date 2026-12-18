@@ -72,3 +72,6 @@
 @media (max-width: 760px) { .ai-assistant-section { padding: 19px; } .ai-tool-cards { grid-template-columns: 1fr; } .ai-tool-card { padding: 13px; } }
 @media (max-width: 520px) { .ai-assistant-heading { align-items: flex-start; } .ai-assistant-status { display: none; } .ai-assistant-heading h2 { font-size: 18px; } .ai-response-topbar { align-items: flex-start; flex-direction: column; } .ai-apply-row { align-items: flex-start; flex-direction: column; } .ai-response-tabs { overflow-x: auto; } .ai-response-tabs button { white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) { .ai-assistant-section, .ai-tool-card, .ai-response-panel, .ai-response-tabs button::after, .ai-response-body, .ai-thinking-dots i { animation: none !important; transition: none !important; } }
+
+.ai-response-panel.is-collapsed .ai-response-content { display: none; }
+.ai-response-panel.is-collapsed .ai-response-topbar { border-bottom: 0; }
