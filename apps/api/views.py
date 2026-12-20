@@ -1,7 +1,7 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from apps.executor.services import execute_python
+from apps.executor.services import execute_code as run_code
 from apps.history.models import PromptHistory
 from apps.api.assistant import process_prompt
 from apps.llm.code_tools import process_code_action
@@ -61,19 +61,24 @@ def execute_code(request):
     user_input = request.data.get("input", "")
 
     if not code.strip():
-        return Response({"success": False, "error": "There is no code to execute."}, status=400)
-
-    if language.lower() != "python":
         return Response({
             "success": False,
-            "error": f"{language} execution is not supported yet."
+            "error": "There is no code to execute."
         }, status=400)
 
-    result = execute_python(code=code, user_input=user_input)
+    result = run_code(
+        code=code,
+        language=language,
+        user_input=user_input
+    )
+
     history_id = request.data.get("history_id")
 
     if history_id:
-        history = history_queryset_for_user(request.user).filter(id=history_id).first()
+        history = history_queryset_for_user(request.user).filter(
+            id=history_id
+        ).first()
+
         if history:
             history.output = result.get("output", "")
             history.error = result.get("error", "")
