@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
+import { useAppState } from "../context/AppStateContext";
 
 function PromptHistory() {
     const [items, setItems] = useState([]);
@@ -8,6 +9,7 @@ function PromptHistory() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const { setWorkspace, setAssistant } = useAppState();
 
     async function loadHistory() {
         setLoading(true); setError("");
@@ -21,7 +23,11 @@ function PromptHistory() {
         return q ? items.filter(item => item.prompt.toLowerCase().includes(q) || item.language.toLowerCase().includes(q)) : items;
     }, [items, search]);
 
-    function openItem(item) { navigate("/workspace", { state: { historyItem: item } }); }
+    function openItem(item) {
+        setWorkspace(current => ({ ...current, prompt: item.prompt || "", language: item.language || "python", generatedCode: item.generated_code || "", historyId: item.id || null, output: item.output || "", error: item.error || "" }));
+        setAssistant(current => ({ ...current, code: item.generated_code || "", language: item.language || "python" }));
+        navigate("/workspace");
+    }
     return <div className="page-shell">
         <div className="page-heading page-heading-row"><div><span className="page-eyebrow">SAVED WORK</span><h1>Prompt History</h1><p>Find and reopen your previous code generations and execution results.</p></div><button className="secondary-action" onClick={loadHistory} disabled={loading}>{loading ? "Refreshing…" : "Refresh history"}</button></div>
         <section className="page-panel history-page-panel">
