@@ -7,6 +7,12 @@ from apps.api.assistant import process_prompt
 from apps.llm.code_tools import process_code_action
 
 
+def history_queryset_for_user(user):
+    if user.is_authenticated:
+        return PromptHistory.objects.filter(user=user)
+    return PromptHistory.objects.filter(user__isnull=True)
+
+
 @api_view(["POST"])
 def generate_code(request):
     prompt = request.data.get("prompt", "").strip()
@@ -19,6 +25,7 @@ def generate_code(request):
 
     if result.get("intent") == "code_generation":
         history = PromptHistory.objects.create(
+            user=request.user if request.user.is_authenticated else None,
             prompt=prompt,
             language=language,
             generated_code=result["generated_code"],
@@ -27,6 +34,24 @@ def generate_code(request):
         result["message"] = "Prompt saved successfully!"
 
     return Response(result)
+
+
+@api_view(["GET"])
+def prompt_history(request):
+    records = history_queryset_for_user(request.user).order_by("-created_at")[:30]
+    data = [
+        {
+            "id": item.id,
+            "prompt": item.prompt,
+            "language": item.language,
+            "generated_code": item.generated_code,
+            "output": item.output,
+            "error": item.error,
+            "created_at": item.created_at.isoformat(),
+        }
+        for item in records
+    ]
+    return Response({"success": True, "history": data})
 
 
 @api_view(["POST"])
@@ -45,6 +70,15 @@ def execute_code(request):
         }, status=400)
 
     result = execute_python(code=code, user_input=user_input)
+    history_id = request.data.get("history_id")
+
+    if history_id:
+        history = history_queryset_for_user(request.user).filter(id=history_id).first()
+        if history:
+            history.output = result.get("output", "")
+            history.error = result.get("error", "")
+            history.save(update_fields=["output", "error"])
+
     return Response(result)
 
 
