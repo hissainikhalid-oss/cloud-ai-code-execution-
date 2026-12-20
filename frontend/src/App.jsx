@@ -6,11 +6,12 @@ import AIAssistant from "./pages/AIAssistant";
 import AIRecommendations from "./pages/AIRecommendations";
 import PromptHistory from "./pages/PromptHistory";
 import Documentation from "./pages/Documentation";
+import { AppStateProvider } from "./context/AppStateContext";
 import "./styles/pages.css";
 
 function App() {
     return (
-        <>
+        <AppStateProvider>
             <Navbar />
             <main className="app-main">
                 <Routes>
@@ -23,7 +24,7 @@ function App() {
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </main>
-        </>
+        </AppStateProvider>
     );
 }
 export default App;
