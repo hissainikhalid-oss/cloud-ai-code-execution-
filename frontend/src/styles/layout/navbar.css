@@ -44,5 +44,4 @@
     .logo { font-size: 18px; }
     .nav-links { gap: 13px; }
     .nav-links li { font-size: 12px; }
-    .nav-links li:nth-child(2) { display: none; }
 }
