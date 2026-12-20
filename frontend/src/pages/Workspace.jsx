@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 import api from "../services/api";
 
@@ -7,8 +8,6 @@ import HowToUse from "../components/workspace/HowToUse";
 import PromptSection from "../components/workspace/PromptSection";
 import OutputConsole from "../components/workspace/OutputConsole";
 import WorkspaceSection from "../components/workspace/WorkspaceSection";
-import AIToolsSection from "../components/workspace/AIToolsSection";
-import PromptHistorySection from "../components/workspace/PromptHistorySection";
 
 import "../styles/workspace/workspace.css";
 
@@ -24,15 +23,8 @@ function Workspace() {
     const [output, setOutput] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
-    const [assistantLoading, setAssistantLoading] = useState(false);
-    const [assistantAction, setAssistantAction] = useState("");
-    const [assistantResults, setAssistantResults] = useState({});
-    const [assistantError, setAssistantError] = useState("");
-    const [improvedCode, setImprovedCode] = useState("");
 
-    function jumpToSection(sectionId) {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+
 
     async function refreshHistory() {
         try {
@@ -48,9 +40,20 @@ function Workspace() {
         }
     }
 
+    useEffect(() => { refreshHistory(); }, []);
+
+    const location = useLocation();
     useEffect(() => {
-        refreshHistory();
-    }, []);
+        const item = location.state?.historyItem;
+        if (!item) return;
+        setPrompt(item.prompt || "");
+        setLanguage(item.language || "python");
+        setGeneratedCode(item.generated_code || "");
+        setHistoryId(item.id || null);
+        setOutput(item.output || "");
+        setError(item.error || "");
+        window.history.replaceState({}, document.title);
+    }, [location.state]);
 
     async function handleGenerate() {
         if (!prompt.trim()) return;
@@ -63,11 +66,7 @@ function Workspace() {
                 setHistoryId(response.data.history_id || null);
                 setOutput("");
                 setError("");
-                setAssistantResults({});
-                setAssistantError("");
-                setImprovedCode("");
                 refreshHistory();
-                requestAnimationFrame(() => jumpToSection("editor-section"));
             } else if (response.data.answer) {
                 setError(response.data.answer);
             } else {
@@ -122,11 +121,11 @@ function Workspace() {
             setOutput(response.data.output || "");
             setError(response.data.error || "");
             refreshHistory();
-            requestAnimationFrame(() => jumpToSection("execution-output"));
+
         } catch (requestError) {
             console.error(requestError);
             setError(requestError.response?.data?.error || "Code execution failed.");
-            requestAnimationFrame(() => jumpToSection("execution-output"));
+
         }
     }
 
@@ -147,15 +146,6 @@ function Workspace() {
         <div className="workspace">
             <WelcomeCard />
             <HowToUse />
-            <nav className="workspace-quick-nav" aria-label="Workspace sections">
-                <span className="quick-nav-label">QUICK ACCESS</span>
-                <button type="button" onClick={() => jumpToSection("prompt-section")}>Prompt</button>
-                <button type="button" onClick={() => jumpToSection("editor-section")}>Editor</button>
-                <button type="button" onClick={() => jumpToSection("ai-assistant-section")}>AI Assistant</button>
-                <button type="button" onClick={() => jumpToSection("execution-output")}>Output</button>
-                <button type="button" onClick={() => jumpToSection("prompt-history-section")}>History</button>
-            </nav>
-
             <div id="prompt-section" className="workspace-anchor">
                 <PromptSection
                     prompt={prompt}
@@ -176,26 +166,8 @@ function Workspace() {
                 onRun={handleRun}
             />
 
-            <AIToolsSection
-                code={generatedCode}
-                onAssistantAction={handleAssistantAction}
-                assistantLoading={assistantLoading}
-                assistantAction={assistantAction}
-                assistantResults={assistantResults}
-                assistantError={assistantError}
-                improvedCode={improvedCode}
-                onApplyImproved={() => setGeneratedCode(improvedCode)}
-            />
-
             <OutputConsole output={output} error={error} />
 
-            <PromptHistorySection
-                items={historyItems}
-                loading={historyLoading}
-                error={historyError}
-                onRefresh={refreshHistory}
-                onLoad={handleLoadHistory}
-            />
         </div>
     );
 }
