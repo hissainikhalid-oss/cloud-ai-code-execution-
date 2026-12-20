@@ -9,7 +9,7 @@ export function AppStateProvider({ children }) {
     });
     const [assistant, setAssistant] = useState({
         code: "", language: "python", action: "explain", result: "", results: {},
-        improvedCode: "", error: "",
+        improvedCode: "", error: "", loading: false,
     });
 
     return (
