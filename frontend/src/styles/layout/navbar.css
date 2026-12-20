@@ -35,9 +35,10 @@
     font-size: 14px;
 }
 .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); color: #a9b6cb; }
-.nav-links li { position: relative; cursor: pointer; font-size: 14px; font-weight: 500; transition: color .2s ease; }
-.nav-links li:hover { color: #fff; }
-.nav-links li:last-child { padding: 10px 16px; color: #dce6ff; background: rgba(100, 140, 255, .12); border: 1px solid rgba(100, 140, 255, .22); border-radius: 10px; }
+.nav-links li { position: relative; }
+.nav-links a { display:block; padding:9px 11px; border-radius:9px; color:#a9b6cb; font-size:13px; font-weight:550; white-space:nowrap; transition:color .2s ease,background .2s ease; }
+.nav-links a:hover { color:#fff; background:rgba(148,163,184,.08); }
+.nav-links a.active { color:#e5edff; background:rgba(100,140,255,.14); box-shadow:inset 0 0 0 1px rgba(100,140,255,.2); }
 @media (max-width: 560px) {
     .navbar { height: 66px; padding: 0 18px; }
     .logo { font-size: 18px; }
