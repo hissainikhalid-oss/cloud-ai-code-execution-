@@ -81,8 +81,8 @@ function Workspace() {
             const result = response.data.result || "";
             if (action === "improve") {
                 const cleanedCode = result
-                    .replace(/^\s*```[\w-]*\s*/i, "")
-                    .replace(/\s*```\s*$/, "")
+                    .replace(/^\s*\x60\x60\x60[\w-]*\s*/i, "")
+                    .replace(/\s*\x60\x60\x60\s*$/, "")
                     .trim();
                 setImprovedCode(cleanedCode);
             } else {
@@ -151,6 +151,7 @@ function Workspace() {
                 language={language}
                 userInput={userInput}
                 setUserInput={setUserInput}
+                onRun={handleRun}
             />
 
             <AIToolsSection
@@ -163,14 +164,6 @@ function Workspace() {
                 improvedCode={improvedCode}
                 onApplyImproved={() => setGeneratedCode(improvedCode)}
             />
-
-            <button
-                className="run-button"
-                onClick={handleRun}
-                disabled={!generatedCode.trim()}
-            >
-                Run Code
-            </button>
 
             <OutputConsole output={output} error={error} />
         </div>
