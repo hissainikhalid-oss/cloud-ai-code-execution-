@@ -3,7 +3,16 @@ import UserInput from "./UserInput";
 
 import "../../styles/workspace/workspace-section.css";
 
+const LANGUAGE_LABELS = {
+    python: "Python",
+    c: "C",
+    cpp: "C++",
+    java: "Java",
+};
+
 function WorkspaceSection({ code, setCode, language, userInput, setUserInput, onRun }) {
+    const languageLabel = LANGUAGE_LABELS[language] || language.toUpperCase();
+
     return (
         <section className="workspace-section" id="editor-section">
             <div className="workspace-grid">
@@ -14,13 +23,13 @@ function WorkspaceSection({ code, setCode, language, userInput, setUserInput, on
                             <p>Review or edit the generated code before execution.</p>
                         </div>
                         <div className="editor-toolbar">
-                            <span className="editor-language">{language.toUpperCase()}</span>
+                            <span className="editor-language">{languageLabel}</span>
                             <button
                                 type="button"
                                 className="run-button editor-run-button"
                                 onClick={onRun}
                                 disabled={!code.trim()}
-                                title="Execute the current code"
+                                title={`Run ${languageLabel} code`}
                             >
                                 <span aria-hidden="true">▶</span> Run Code
                             </button>
