@@ -22,8 +22,8 @@ function Hero() {
                     Start Coding
                 </button>
 
-                <button>
-                    Learn More
+                <button onClick={() => navigate("/documentation")}>
+                    Documentation
                 </button>
             </div>
 
