@@ -1,4 +1,3 @@
-import { useState } from "react";
 import api from "../services/api";
 import { useAppState } from "../context/AppStateContext";
 
@@ -10,8 +9,7 @@ const actions = [
 
 function AIAssistant() {
     const { workspace, assistant, setAssistant } = useAppState();
-    const { code, language, action, result, results, improvedCode, error } = assistant;
-    const [loading, setLoading] = useState(false);
+    const { code, language, action, result, results, improvedCode, error, loading } = assistant;
     const activeCode = code || workspace.generatedCode;
     const activeLanguage = code ? language : workspace.language;
     const update = changes => setAssistant(current => ({ ...current, ...changes }));
@@ -19,7 +17,7 @@ function AIAssistant() {
     async function runAssistant(selected = action) {
         if (!activeCode.trim()) { update({ error: "Generate code in Workspace or paste code here first." }); return; }
         update({ code: activeCode, language: activeLanguage, action: selected, error: "" });
-        setLoading(true);
+        update({ loading: true });
         try {
             const response = await api.post("assistant/", {
                 action: selected, code: activeCode, language: activeLanguage,
@@ -29,11 +27,11 @@ function AIAssistant() {
             const answer = response.data.result || "No response was returned.";
             if (selected === "improve") {
                 const cleaned = answer.replace(/^\s*```[\w-]*\s*/i, "").replace(/\s*```\s*$/, "").trim();
-                update({ result: answer, improvedCode: cleaned, results: { ...results, [selected]: answer }, error: "" });
-            } else update({ result: answer, results: { ...results, [selected]: answer }, error: "" });
+                setAssistant(current => ({ ...current, result: answer, improvedCode: cleaned, results: { ...current.results, [selected]: answer }, error: "" }));
+            } else setAssistant(current => ({ ...current, result: answer, results: { ...current.results, [selected]: answer }, error: "" }));
         } catch (err) {
             update({ error: err.response?.data?.error || err.message || "Unable to reach the AI service." });
-        } finally { setLoading(false); }
+        } finally { update({ loading: false }); }
     }
 
     return <div className="page-shell">
