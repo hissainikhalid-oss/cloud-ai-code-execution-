@@ -3,7 +3,7 @@ import UserInput from "./UserInput";
 
 import "../../styles/workspace/workspace-section.css";
 
-function WorkspaceSection({ code, setCode, language, userInput, setUserInput }) {
+function WorkspaceSection({ code, setCode, language, userInput, setUserInput, onRun }) {
     return (
         <section className="workspace-section" id="editor-section">
             <div className="workspace-grid">
@@ -13,7 +13,18 @@ function WorkspaceSection({ code, setCode, language, userInput, setUserInput }) 
                             <h3>Generated Code</h3>
                             <p>Review or edit the generated code before execution.</p>
                         </div>
-                        <span className="editor-language">{language.toUpperCase()}</span>
+                        <div className="editor-toolbar">
+                            <span className="editor-language">{language.toUpperCase()}</span>
+                            <button
+                                type="button"
+                                className="run-button editor-run-button"
+                                onClick={onRun}
+                                disabled={!code.trim()}
+                                title="Execute the current code"
+                            >
+                                <span aria-hidden="true">▶</span> Run Code
+                            </button>
+                        </div>
                     </div>
                     <CodeEditor code={code} setCode={setCode} language={language} />
                 </div>
