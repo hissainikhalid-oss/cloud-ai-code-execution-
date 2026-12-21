@@ -1,4 +1,5 @@
-from ollama import chat
+
+from apps.llm.providers import generate_response
 
 
 def classify_intent(prompt: str) -> str:
@@ -6,9 +7,8 @@ def classify_intent(prompt: str) -> str:
     Classify the user's prompt into one of three intents.
     """
 
-    response = chat(
-        model="qwen2.5-coder:7b",
-        messages=[
+    response = generate_response(
+        [
             {
                 "role": "system",
                 "content": (
@@ -23,7 +23,7 @@ def classify_intent(prompt: str) -> str:
                 "role": "user",
                 "content": prompt,
             },
-        ],
+        ]
     )
 
-    return response["message"]["content"].strip().lower()
+    return response.strip().lower()

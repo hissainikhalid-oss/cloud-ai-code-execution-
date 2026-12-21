@@ -1,4 +1,5 @@
-from ollama import chat
+
+from apps.llm.providers import generate_response
 
 
 ACTIONS = {
@@ -20,7 +21,12 @@ ACTIONS = {
 }
 
 
-def process_code_action(action: str, code: str, language: str, error: str = "") -> str:
+def process_code_action(
+    action: str,
+    code: str,
+    language: str,
+    error: str = ""
+) -> str:
     if action not in ACTIONS:
         raise ValueError("Unsupported code assistant action.")
 
@@ -28,12 +34,15 @@ def process_code_action(action: str, code: str, language: str, error: str = "") 
         raise ValueError("Add code to the editor before using the AI assistant.")
 
     user_message = f"Programming language: {language}\n\nSource code:\n{code}"
-    if action == "debug":
-        user_message += f"\n\nExecution error:\n{error or 'No error message provided.'}"
 
-    response = chat(
-        model="qwen2.5-coder:7b",
-        messages=[
+    if action == "debug":
+        user_message += (
+            f"\n\nExecution error:\n"
+            f"{error or 'No error message provided.'}"
+        )
+
+    return generate_response(
+        [
             {
                 "role": "system",
                 "content": (
@@ -41,8 +50,9 @@ def process_code_action(action: str, code: str, language: str, error: str = "") 
                     + ACTIONS[action]
                 ),
             },
-            {"role": "user", "content": user_message},
-        ],
+            {
+                "role": "user",
+                "content": user_message,
+            },
+        ]
     )
-
-    return response["message"]["content"].strip()

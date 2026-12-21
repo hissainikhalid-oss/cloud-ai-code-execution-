@@ -1,4 +1,5 @@
-from ollama import chat
+
+from apps.llm.providers import generate_response
 
 
 def explain_topic(prompt: str) -> str:
@@ -6,9 +7,8 @@ def explain_topic(prompt: str) -> str:
     Explain programming concepts clearly.
     """
 
-    response = chat(
-        model="qwen2.5-coder:7b",
-        messages=[
+    return generate_response(
+        [
             {
                 "role": "system",
                 "content": (
@@ -21,7 +21,5 @@ def explain_topic(prompt: str) -> str:
                 "role": "user",
                 "content": prompt,
             },
-        ],
+        ]
     )
-
-    return response["message"]["content"].strip()

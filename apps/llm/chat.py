@@ -1,4 +1,5 @@
-from ollama import chat
+
+from apps.llm.providers import generate_response
 
 
 def general_chat(prompt: str) -> str:
@@ -6,20 +7,15 @@ def general_chat(prompt: str) -> str:
     Handle general conversations.
     """
 
-    response = chat(
-        model="qwen2.5-coder:7b",
-        messages=[
+    return generate_response(
+        [
             {
                 "role": "system",
-                "content": (
-                    "You are a helpful AI assistant."
-                ),
+                "content": "You are a helpful AI assistant.",
             },
             {
                 "role": "user",
                 "content": prompt,
             },
-        ],
+        ]
     )
-
-    return response["message"]["content"].strip()
