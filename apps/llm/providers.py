@@ -66,6 +66,7 @@ def _hosted_response(messages: list[dict[str, str]]) -> str:
     payload = {
         "model": model,
         "messages": messages,
+        "tool_choice": "none",
     }
 
     with httpx.Client(timeout=120.0) as client:
