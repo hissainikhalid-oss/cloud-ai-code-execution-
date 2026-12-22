@@ -41,6 +41,7 @@ def _ollama_response(messages: list[dict[str, str]]) -> str:
     return response.message.content.strip()
 
 
+
 def _hosted_response(messages: list[dict[str, str]]) -> str:
     api_key = os.getenv("AI_API_KEY")
     base_url = os.getenv("AI_API_BASE_URL", "").rstrip("/")
@@ -74,7 +75,10 @@ def _hosted_response(messages: list[dict[str, str]]) -> str:
             json=payload,
         )
 
-        response.raise_for_status()
+        if response.status_code >= 400:
+            print("Groq API Error Status:", response.status_code)
+            print("Groq API Error Response:", response.text)
+            response.raise_for_status()
 
     result = response.json()
 
@@ -84,3 +88,4 @@ def _hosted_response(messages: list[dict[str, str]]) -> str:
         raise ValueError(
             "The hosted AI provider returned an unexpected response."
         ) from exc
+    
