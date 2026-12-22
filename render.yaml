@@ -1,3 +1,4 @@
+
 databases:
   - name: cloud-ai-code-execution-db
     databaseName: cloud_ai_code_execution
@@ -6,6 +7,7 @@ databases:
     region: singapore
 
 services:
+  # Django Backend
   - type: web
     name: cloud-ai-code-execution-api
     runtime: python
@@ -26,6 +28,9 @@ services:
       - key: DJANGO_ALLOWED_HOSTS
         value: ".onrender.com"
 
+      - key: DJANGO_CORS_ALLOWED_ORIGINS
+        value: "https://cloud-ai-code-execution-frontend.onrender.com"
+
       - key: DATABASE_URL
         fromDatabase:
           name: cloud-ai-code-execution-db
@@ -39,3 +44,18 @@ services:
 
       - key: AI_MODEL
         value: openai/gpt-oss-20b
+
+  # React Frontend
+  - type: web
+    name: cloud-ai-code-execution-frontend
+    runtime: static
+    plan: free
+    region: singapore
+    rootDir: frontend
+
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://cloud-ai-code-execution-api.onrender.com/api/
