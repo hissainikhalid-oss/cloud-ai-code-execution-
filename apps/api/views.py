@@ -5,7 +5,9 @@ from apps.executor.services import execute_code as run_code
 from apps.history.models import PromptHistory
 from apps.api.assistant import process_prompt
 from apps.llm.code_tools import process_code_action
+import logging
 
+logger = logging.getLogger(__name__)
 
 def history_queryset_for_user(user):
     if user.is_authenticated:
@@ -19,22 +21,36 @@ def generate_code(request):
     language = request.data.get("language", "python")
 
     if not prompt:
-        return Response({"success": False, "error": "Enter a prompt first."}, status=400)
-
-    result = process_prompt(prompt, language)
-
-    if result.get("intent") == "code_generation":
-        history = PromptHistory.objects.create(
-            user=request.user if request.user.is_authenticated else None,
-            prompt=prompt,
-            language=language,
-            generated_code=result["generated_code"],
+        return Response(
+            {"success": False, "error": "Enter a prompt first."},
+            status=400
         )
-        result["history_id"] = history.id
-        result["message"] = "Prompt saved successfully!"
 
-    return Response(result)
+    try:
+        result = process_prompt(prompt, language)
 
+        if result.get("intent") == "code_generation":
+            history = PromptHistory.objects.create(
+                user=request.user if request.user.is_authenticated else None,
+                prompt=prompt,
+                language=language,
+                generated_code=result["generated_code"],
+            )
+            result["history_id"] = history.id
+            result["message"] = "Prompt saved successfully!"
+
+        return Response(result)
+
+    except Exception:
+        logger.exception("Code generation failed")
+
+        return Response(
+            {
+                "success": False,
+                "error": "Generation failed. Please try again."
+            },
+            status=500
+        )
 
 @api_view(["GET"])
 def prompt_history(request):
