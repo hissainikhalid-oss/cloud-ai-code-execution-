@@ -116,6 +116,7 @@ def code_assistant(request):
     except ValueError as exc:
         return Response({"success": False, "error": str(exc)}, status=400)
     except Exception:
+        logger.exception("Code assistant failed")
         return Response({
             "success": False,
             "error": "The AI assistant is temporarily unavailable. Check that the AI service is running."
