@@ -8,11 +8,15 @@ ENV PATH="${JAVA_HOME}/bin:${PATH}"
 
 WORKDIR /app
 
-# Install Java JDK
+# Install Java JDK, C compiler, and C++ compiler
 RUN apt-get update && apt-get install -y --no-install-recommends \
     openjdk-17-jdk-headless \
+    gcc \
+    g++ \
     && java -version \
     && javac -version \
+    && gcc --version \
+    && g++ --version \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
