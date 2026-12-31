@@ -54,7 +54,7 @@ def generate_code(request):
 
 @api_view(["GET"])
 def prompt_history(request):
-    records = history_queryset_for_user(request.user).order_by("-created_at")[:30]
+    records = history_queryset_for_user(request.user).order_by("-created_at")
     data = [
         {
             "id": item.id,
