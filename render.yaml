@@ -1,4 +1,3 @@
-
 databases:
   - name: cloud-ai-code-execution-db
     databaseName: cloud_ai_code_execution
@@ -29,10 +28,8 @@ services:
       - key: DJANGO_CORS_ALLOWED_ORIGINS
         value: "https://cloud-ai-code-execution-frontend.onrender.com"
 
-      - key: DATABASE_URL
-        fromDatabase:
-          name: cloud-ai-code-execution-db
-          property: connectionString
+      # DATABASE_URL is configured manually in the Render Dashboard.
+      # This allows the backend to use the external Neon PostgreSQL database.
 
       - key: AI_PROVIDER
         value: openai_compatible
